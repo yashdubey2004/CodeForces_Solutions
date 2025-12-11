@@ -10,25 +10,16 @@ int main() {
         cin >> n;
         string s;
         cin >> s;
-        vector<int> ones; 
+        int f = -1, l = -1, m = 0;
         for (int i = 0; i < n; i++) {
-            if (s[i] == '1') ones.push_back(i);
-        }
-        int m = ones.size();
-        int ans = 0;
-        for (int i = 0; i < m - 1; i++) {
-            int left = ones[i];
-            int right = ones[i + 1];
-            int length = right - left - 1;
-            if (length > 0) {
-                ans = max(ans, (length + 1) / 2);
+            if (s[i] == '1') {
+                if (f == -1) f = i;
+                else m = max(m, i - l);
+                l = i;
             }
         }
-        int circle = (n - ones.back() - 1) + ones.front();
-        if (circle > 0) {
-            ans = max(ans, (circle + 1) / 2);
-        }
-        cout << ans << "\n";
+        m = max(m, n - l + f);
+        cout << m - 1 << '\n';
     }
     return 0;
 }
